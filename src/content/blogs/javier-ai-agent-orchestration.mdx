@@ -1,0 +1,29 @@
+---
+title: "Building Javier: 96.7% End-to-End TSR in Two-Room AI Agent Orchestration"
+publishedAt: "2026-10-26"
+summary: "How I designed a hybrid Hermes Agent + Python + Docker + Playwright pipeline that automates Google Maps lead scraping through QA-verified landing page mockups across 30 Indonesian cities."
+author: "Arizal Muhamad Ridwan"
+tags: ["AI Agents", "Hermes Agent", "Python", "Playwright", "Docker", "Automation"]
+---
+
+# Building Javier: Two-Room AI Agent Orchestration
+
+Running an AI agent end-to-end on real digital agency work quickly exposes where pure prompt-only systems break down: long system prompts get partially ignored, LLM-generated HTML/CSS drifts across runs, and cross-skill hijacking derails multi-step workflows.
+
+**Javier** is my Impactful Publication Thesis project at STT Terpadu Nurul Fikri (GPA 3.99/4.00) built on **Hermes Agent** and **Telegram** to solve those exact engineering challenges.
+
+## Architecture: Strict Separation of Concerns
+
+Javier splits the agency workflow into two isolated Telegram topics with a single CSV handoff point and zero relational database:
+
+1. **Scraper Room (`javier-scraper`)** - A 5-phase slot-filling state machine via Telegram `clarify` prompts, running `gosom/google-maps-scraper` inside Docker, parsing NDJSON, ranking prospects by rating & review count, enriching brand/SEO metadata + Openverse photos, and exporting a `utf-8-sig` CSV.
+2. **Designer Room (`javier-design` + `javier.py`)** - A hybrid architecture where a concise 75-line `SKILL.md` guides the LLM to write structured copy JSON, while a 1,665-line deterministic Python engine (`javier.py`) handles automatic CSV/XLSX column mapping, layout/style/palette selection (7 presets × 4 styles × 10 palettes), Playwright headless Chromium screenshots across 3 viewports (375px, 768px, 1440px), and a deterministic QA Gate.
+
+## Evaluation Results (30 UMKM Scenarios Across 30 Cities)
+
+- **96.7% End-to-End Task Success Rate (TSR)**
+- **96.9% QA Pass Rate** (216 of 223 places passed WCAG contrast, DOM overflow, and copy validation gates)
+- **100% CSV Schema Compliance**
+- **Cohen's kappa = 1.00** inter-rater reliability
+
+Moving mechanical rendering and verification into deterministic code while letting the LLM focus on reasoning and copywriting turned a fragile 2-hour prompt experiment into a fast, auditable, production-grade agentic pipeline.

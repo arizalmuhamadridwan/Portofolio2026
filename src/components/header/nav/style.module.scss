@@ -1,0 +1,31 @@
+.nav {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(100dvh - 4.5rem);
+
+  .wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 8px 24px;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media only screen and (min-width: 1000px) {
+  .nav {
+    .wrapper {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 28px 24px 36px;
+    }
+  }
+}
